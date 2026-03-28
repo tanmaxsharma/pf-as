@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import { Poppins } from "next/font/google";
+import "./globals.css";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  style: ["normal", "italic"],
+});
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" className={poppins.className}>
+      <body>{children}</body>
+    </html>
+  );
+}
+
+export const metadata: Metadata = {
+  title: "Pitara Filmz — Video Production Studio",
+  description:
+    "Pitara Filmz is a full-service video production studio based in Jabalpur, India. We craft commercials, corporate films, documentaries, and music videos that move people.",
+  keywords: [
+    "video production",
+    "film studio",
+    "Jabalpur",
+    "commercial films",
+    "music videos",
+    "documentary",
+    "corporate films",
+    "Pitara Filmz",
+  ],
+  authors: [{ name: "Pitara Filmz" }],
+  creator: "Pitara Filmz",
+  openGraph: {
+    title: "Pitara Filmz — Video Production Studio",
+    description:
+      "A full-service video production studio crafting cinematic stories from Jabalpur, India.",
+    url: "https://pitarafilmz.com",
+    siteName: "Pitara Filmz",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pitara Filmz — Video Production Studio",
+    description:
+      "A full-service video production studio crafting cinematic stories from Jabalpur, India.",
+  },
+  robots: { index: true, follow: true },
+};
