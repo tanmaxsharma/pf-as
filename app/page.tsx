@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar";
+// import Navbar from "@/components/Navbar";
 import Hero from "@/components/sections/Hero";
 import Work from "@/components/sections/Work";
 import About from "@/components/sections/About";
@@ -6,12 +6,12 @@ import Services from "@/components/sections/Services";
 import Testimonials from "@/components/sections/Testimonials";
 import FAQ from "@/components/sections/FAQ";
 import Contact from "@/components/sections/Contact";
-import Footer from "@/components/Footer";
+// import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <main className="bg-[var(--cream)] overflow-hidden">
-      <Navbar />
+      {/* <Navbar /> */}
       <Hero />
       <Work />
       <About />
@@ -19,7 +19,7 @@ export default function Home() {
       <Testimonials />
       <FAQ />
       <Contact />
-      <Footer />
+      {/* <Footer /> */}
     </main>
   );
 }
