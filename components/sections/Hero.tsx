@@ -175,12 +175,16 @@ export default function Hero() {
           >
             <video
               className="absolute inset-0 w-full h-full object-cover transition duration-[1400ms] ease-out hover:scale-[1.03]"
-              src="/Showreel-c.mp4"
+              // 👉 Cloudinary video URL
+              src="https://res.cloudinary.com/dyslyp0if/video/upload/v1776331897/Showreel-c_xgzml4.mp4"
+              // 👉 Cloudinary thumbnail image
+              poster="https://res.cloudinary.com/dyslyp0if/image/upload/v1776332117/Showthumb_xm8bvy.png"
               autoPlay
               muted
               loop
               playsInline
             />
+
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
@@ -228,7 +232,8 @@ export default function Hero() {
           >
             <video
               className="absolute inset-0 w-full h-full object-cover"
-              src="/Showreel-c.mp4"
+              src="https://res.cloudinary.com/dyslyp0if/video/upload/v1776331897/Showreel-c_xgzml4.mp4"
+              poster="https://res.cloudinary.com/dyslyp0if/image/upload/v1776332117/Showthumb_xm8bvy.png"
               autoPlay
               muted
               loop

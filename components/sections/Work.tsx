@@ -7,51 +7,51 @@ import Link from "next/link";
 const works = [
   {
     id: 1,
-    thumbnail: "/thumbnail.avif",
-    video: "Showreel-c.mp4",
+    thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331781/1._Aaya_Na_Woh_dcqyax.jpg",
+    video: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776331861/1._Aaya_Na_Woh_lkdfcp.mp4",
     title: "Aaya Na Woh",
     client: "Deepanshi Nagar",
     category: "Music Video",
   },
   {
     id: 2,
-    thumbnail: "/thumbnail.avif",
-    video: "Showreel-c.mp4",
-    title: "Brand Film",
+    thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331867/2._SOHNEYA_hmx6fd.jpg",
+    video: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776331933/2._SOHNEYA_alqhwz.mp4",
+    title: "Sohneya",
     client: "Client Name",
-    category: "Ad Film",
+    category: "Music Video",
   },
   {
     id: 3,
-    thumbnail: "/thumbnail.avif",
-    video: "Showreel-c.mp4",
-    title: "Corporate Story",
+    thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331869/3._Rootho_Na_Aise_med6fr.jpg",
+    video: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776331913/3._Rootho_Na_Aise_aljtts.mp4",
+    title: "Rootho Na Aise",
     client: "Client Name",
-    category: "Corporate",
+    category: "Music Video",
   },
   {
     id: 4,
-    thumbnail: "/thumbnail.avif",
-    video: "Showreel-c.mp4",
-    title: "Product Launch",
+    thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331869/4._Without_you_-_HT_utx7en.jpg",
+    video: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776331909/4._Without_you_-_HT_vp7qey.mp4",
+    title: "Without You",
     client: "Client Name",
-    category: "Ad Film",
+    category: "Music Video",
   },
   {
     id: 5,
-    thumbnail: "/thumbnail.avif",
-    video: "Showreel-c.mp4",
-    title: "Event Coverage",
+    thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331940/5._Ladli_Kishori_rijebk.jpg",
+    video: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776332025/5._Ladli_Kishori_d2zbdd.mp4",
+    title: "Ladli Kishori",
     client: "Client Name",
-    category: "Event",
+    category: "Music Video",
   },
   {
     id: 6,
-    thumbnail: "/thumbnail.avif",
-    video: "Showreel-c.mp4",
-    title: "Social Campaign",
+    thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331941/6._Hareya_woe4nk.jpg",
+    video: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776332003/6._Hareya_xttur2.mp4",
+    title: "Hareya",
     client: "Client Name",
-    category: "Digital",
+    category: "Music Video",
   },
 ];
 
@@ -59,198 +59,59 @@ const works = [
    Main Work Section
 ───────────────────────────────────────── */
 export default function Work() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const gsapCtxRef = useRef<any>(null);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const isMobile = window.innerWidth <= 768;
-    if (!isMobile) return;
-
-    const initAnimations = async () => {
-      const { gsap } = await import("gsap");
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-      gsap.registerPlugin(ScrollTrigger);
-
-      gsapCtxRef.current = gsap.context(() => {
-        const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
-
-        // Navbar height — adjust if yours is different
-        const NAVBAR = 72;
-        // How much each card peeks below the previous when stacked
-        const STACK_OFFSET = 10;
-
-        cards.forEach((card, i) => {
-          const topOffset = NAVBAR + i * STACK_OFFSET;
-
-          // ── Entrance: fade + slide up on first scroll into view
-          gsap.fromTo(
-            card,
-            { opacity: 0, y: 40 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.5,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: card,
-                start: "top 92%",
-                once: true,
-              },
-            },
-          );
-
-          // ── Pin each card at its stacked position
-          ScrollTrigger.create({
-            trigger: card,
-            start: `top ${topOffset}px`,
-            endTrigger: sectionRef.current!,
-            end: "bottom bottom",
-            pin: true,
-            pinSpacing: false,
-            anticipatePin: 1,
-          });
-
-          // ── Scale down + round corners when next card slides over
-          if (i < cards.length - 1) {
-            gsap.to(card, {
-              scale: 0.94,
-              borderRadius: "22px",
-              ease: "power1.inOut",
-              scrollTrigger: {
-                trigger: cards[i + 1],
-                start: `top ${NAVBAR + (i + 1) * STACK_OFFSET}px`,
-                end: `top ${NAVBAR + i * STACK_OFFSET}px`,
-                scrub: 0.5,
-              },
-            });
-          }
-        });
-      }, sectionRef);
-    };
-
-    initAnimations();
-
-    return () => {
-      gsapCtxRef.current?.revert();
-    };
-  }, []);
-
   return (
-    <>
-      <style>{`
-        /* ── Mobile: stacked card styles ── */
-        @media (max-width: 768px) {
-          .work-section {
-            overflow: visible !important;
-            /* Extra bottom padding so last card has scroll room to pin */
-            padding-bottom: 120px !important;
-          }
+    <section
+      id="work"
+      className="bg-[var(--cream)] py-20 lg:py-28 px-4 sm:px-6 lg:px-8"
+    >
+      {/* Label */}
+      <div className="flex items-center justify-center gap-4 font-[var(--font-primary)] text-xs font-semibold tracking-[0.2em] uppercase text-[rgba(26,16,8,0.3)] mb-4">
+        <span className="block w-10 h-px bg-[rgba(26,16,8,0.15)]" />
+        Selected Work
+        <span className="block w-10 h-px bg-[rgba(26,16,8,0.15)]" />
+      </div>
 
-          .work-grid-mobile {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            padding: 0 16px;
-          }
-
-          .work-card-wrapper {
-            background: #fff;
-            border-radius: 18px;
-            padding: 12px 12px 16px;
-            margin-bottom: 20px;
-            box-shadow:
-              0 2px 4px rgba(0, 0, 0, 0.04),
-              0 6px 20px rgba(0, 0, 0, 0.08),
-              0 16px 48px rgba(0, 0, 0, 0.07);
-            /* GSAP animates these */
-            transform-origin: top center;
-            will-change: transform, border-radius;
-          }
-        }
-
-        /* ── Desktop: no card wrapper styles needed ── */
-        @media (min-width: 769px) {
-          .work-card-wrapper {
-            background: transparent;
-            padding: 0;
-            box-shadow: none;
-            border-radius: 0;
-          }
-        }
-      `}</style>
-
-      <section
-        id="work"
-        ref={sectionRef}
-        className="work-section bg-[var(--cream)] py-20 lg:py-28 px-4 sm:px-6 lg:px-8"
+      {/* Heading */}
+      <h2
+        className="text-center font-[var(--font-display)] font-bold text-[var(--dark)] tracking-tight mb-14"
+        style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
       >
-        {/* Label */}
-        <div className="flex items-center justify-center gap-4 font-[var(--font-primary)] text-xs font-semibold tracking-[0.2em] uppercase text-[rgba(26,16,8,0.3)] mb-4">
-          <span className="block w-10 h-px bg-[rgba(26,16,8,0.15)]" />
-          Selected Work
-          <span className="block w-10 h-px bg-[rgba(26,16,8,0.15)]" />
-        </div>
+        Our Latest Work
+      </h2>
 
-        {/* Heading */}
-        <h2
-          className="text-center font-[var(--font-display)] font-bold text-[var(--dark)] tracking-tight mb-14"
-          style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
+      {/* Grid — same on mobile and desktop */}
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        {works.map((item) => (
+          <VideoCard key={item.id} item={item} />
+        ))}
+      </div>
+
+      {/* CTA */}
+      <div className="flex justify-center mt-14">
+        <Link
+          href="/work"
+          className="group inline-flex items-center gap-3 px-8 py-4 bg-[var(--dark)] text-[var(--cream)] font-[var(--font-primary)] text-xs font-semibold tracking-[0.18em] uppercase rounded-full transition-all duration-300 hover:bg-orange-600 hover:-translate-y-0.5 hover:gap-5 shadow-md hover:shadow-xl"
         >
-          Our Latest Work
-        </h2>
-
-        {/* ── MOBILE: stacked cards with GSAP pins ── */}
-        <div className="block md:hidden work-grid-mobile">
-          {works.map((item, i) => (
-            <div
-              key={item.id}
-              className="work-card-wrapper"
-              ref={(el) => {
-                cardsRef.current[i] = el;
-              }}
-            >
-              <VideoCard item={item} />
-            </div>
-          ))}
-        </div>
-
-        {/* ── DESKTOP: original 3-col grid, no stacking ── */}
-        <div className="hidden md:grid max-w-7xl mx-auto grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {works.map((item) => (
-            <VideoCard key={item.id} item={item} />
-          ))}
-        </div>
-
-        {/* CTA */}
-        <div className="flex justify-center mt-14">
-          <Link
-            href="/work"
-            className="group inline-flex items-center gap-3 px-8 py-4 bg-[var(--dark)] text-[var(--cream)] font-[var(--font-primary)] text-xs font-semibold tracking-[0.18em] uppercase rounded-full transition-all duration-300 hover:bg-orange-600 hover:-translate-y-0.5 hover:gap-5 shadow-md hover:shadow-xl"
+          View All Work
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
           >
-            View All Work
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </Link>
-        </div>
-      </section>
-    </>
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </Link>
+      </div>
+    </section>
   );
 }
 
 /* ─────────────────────────────────────────
    VideoCard — inline player with controls
-   (unchanged from original)
 ───────────────────────────────────────── */
 function VideoCard({ item }: { item: (typeof works)[0] }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -305,10 +166,7 @@ function VideoCard({ item }: { item: (typeof works)[0] }) {
     const bar = progressRef.current;
     if (!v || !bar) return;
     const rect = bar.getBoundingClientRect();
-    const ratio = Math.max(
-      0,
-      Math.min(1, (e.clientX - rect.left) / rect.width),
-    );
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     v.currentTime = ratio * v.duration;
   };
 
@@ -366,10 +224,7 @@ function VideoCard({ item }: { item: (typeof works)[0] }) {
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition-transform duration-700 ease-out group-hover/card:scale-[1.03]"
-          style={{
-            opacity: hasStarted ? 0 : 1,
-            transition: "opacity 0.4s ease",
-          }}
+          style={{ opacity: hasStarted ? 0 : 1, transition: "opacity 0.4s ease" }}
         />
 
         {/* Video element */}
@@ -377,10 +232,7 @@ function VideoCard({ item }: { item: (typeof works)[0] }) {
           ref={videoRef}
           src={item.video}
           className="absolute inset-0 w-full h-full object-cover"
-          style={{
-            opacity: hasStarted ? 1 : 0,
-            transition: "opacity 0.4s ease",
-          }}
+          style={{ opacity: hasStarted ? 1 : 0, transition: "opacity 0.4s ease" }}
           preload="metadata"
           playsInline
           muted
@@ -420,31 +272,17 @@ function VideoCard({ item }: { item: (typeof works)[0] }) {
               <div className="relative flex items-center justify-center">
                 <span
                   className="absolute rounded-full bg-orange-500"
-                  style={{
-                    width: "56px",
-                    height: "56px",
-                    animation: "pitara-glow-ring 1.8s ease-out infinite",
-                  }}
+                  style={{ width: "56px", height: "56px", animation: "pitara-glow-ring 1.8s ease-out infinite" }}
                 />
                 <span
                   className="absolute rounded-full bg-orange-500"
-                  style={{
-                    width: "56px",
-                    height: "56px",
-                    animation: "pitara-glow-ring2 1.8s ease-out infinite 0.6s",
-                  }}
+                  style={{ width: "56px", height: "56px", animation: "pitara-glow-ring2 1.8s ease-out infinite 0.6s" }}
                 />
                 <div
                   className="relative w-14 h-14 rounded-full bg-orange-600 flex items-center justify-center text-white group-hover/play:scale-110 transition-transform duration-300"
-                  style={{
-                    animation: "pitara-btn-pulse 2s ease-in-out infinite",
-                  }}
+                  style={{ animation: "pitara-btn-pulse 2s ease-in-out infinite" }}
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="w-6 h-6 ml-0.5"
-                  >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 ml-0.5">
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </div>
@@ -456,25 +294,15 @@ function VideoCard({ item }: { item: (typeof works)[0] }) {
         {/* Custom Controls — after video starts */}
         {hasStarted && (
           <>
-            <div
-              className="absolute inset-0 z-10 cursor-pointer"
-              onClick={togglePlay}
-            />
+            <div className="absolute inset-0 z-10 cursor-pointer" onClick={togglePlay} />
 
             {/* Centre pause indicator */}
             <div
               className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none"
-              style={{
-                opacity: showControls && !isPlaying ? 1 : 0,
-                transition: "opacity 0.2s ease",
-              }}
+              style={{ opacity: showControls && !isPlaying ? 1 : 0, transition: "opacity 0.2s ease" }}
             >
               <div className="w-12 h-12 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="w-5 h-5 ml-0.5"
-                >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 ml-0.5">
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </div>
@@ -484,8 +312,7 @@ function VideoCard({ item }: { item: (typeof works)[0] }) {
             <div
               className="absolute bottom-0 left-0 right-0 z-20 flex flex-col gap-2 px-3 pb-3 pt-8"
               style={{
-                background:
-                  "linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%)",
+                background: "linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%)",
                 opacity: showControls ? 1 : 0,
                 transform: showControls ? "translateY(0)" : "translateY(6px)",
                 transition: "opacity 0.3s ease, transform 0.3s ease",
@@ -512,27 +339,16 @@ function VideoCard({ item }: { item: (typeof works)[0] }) {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      togglePlay();
-                    }}
+                    onClick={(e) => { e.stopPropagation(); togglePlay(); }}
                     className="w-7 h-7 flex items-center justify-center text-white hover:text-orange-400 transition-colors duration-150"
                     aria-label={isPlaying ? "Pause" : "Play"}
                   >
                     {isPlaying ? (
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="w-4 h-4"
-                      >
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
                         <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
                       </svg>
                     ) : (
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="w-4 h-4 ml-0.5"
-                      >
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 ml-0.5">
                         <path d="M8 5v14l11-7z" />
                       </svg>
                     )}
@@ -544,19 +360,11 @@ function VideoCard({ item }: { item: (typeof works)[0] }) {
                     aria-label={isMuted ? "Unmute" : "Mute"}
                   >
                     {isMuted ? (
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="w-4 h-4"
-                      >
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
                         <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
                       </svg>
                     ) : (
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="w-4 h-4"
-                      >
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
                         <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
                       </svg>
                     )}
@@ -564,10 +372,7 @@ function VideoCard({ item }: { item: (typeof works)[0] }) {
 
                   <span
                     className="text-white/70 tabular-nums"
-                    style={{
-                      fontSize: "10px",
-                      fontFamily: "var(--font-primary)",
-                    }}
+                    style={{ fontSize: "10px", fontFamily: "var(--font-primary)" }}
                   >
                     {fmt(currentTime)} / {fmt(duration)}
                   </span>
@@ -579,19 +384,11 @@ function VideoCard({ item }: { item: (typeof works)[0] }) {
                   aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
                 >
                   {isFullscreen ? (
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="w-4 h-4"
-                    >
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
                       <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z" />
                     </svg>
                   ) : (
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="w-4 h-4"
-                    >
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
                       <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" />
                     </svg>
                   )}
@@ -612,10 +409,7 @@ function VideoCard({ item }: { item: (typeof works)[0] }) {
         </span>
         <p
           className="font-semibold text-[var(--dark)] tracking-tight"
-          style={{
-            fontFamily: "var(--font-primary)",
-            fontSize: "clamp(14px, 1.2vw, 15px)",
-          }}
+          style={{ fontFamily: "var(--font-primary)", fontSize: "clamp(14px, 1.2vw, 15px)" }}
         >
           {item.title}
         </p>

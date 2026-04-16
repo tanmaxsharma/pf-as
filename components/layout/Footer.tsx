@@ -23,7 +23,16 @@ const socials = [
     label: "Instagram",
     href: "#",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="15" height="15">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        width="15"
+        height="15"
+      >
         <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
         <circle cx="12" cy="12" r="4" />
         <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
@@ -34,9 +43,22 @@ const socials = [
     label: "YouTube",
     href: "#",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="15" height="15">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        width="15"
+        height="15"
+      >
         <path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46A2.78 2.78 0 001.46 6.42C1 8.14 1 12 1 12s0 3.86.46 5.58a2.78 2.78 0 001.94 1.96C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-1.96C23 15.86 23 12 23 12s0-3.86-.46-5.58z" />
-        <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none" />
+        <polygon
+          points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"
+          fill="currentColor"
+          stroke="none"
+        />
       </svg>
     ),
   },
@@ -44,7 +66,16 @@ const socials = [
     label: "LinkedIn",
     href: "#",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="15" height="15">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        width="15"
+        height="15"
+      >
         <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
         <rect x="2" y="9" width="4" height="12" />
         <circle cx="4" cy="4" r="2" />
@@ -358,7 +389,6 @@ export default function Footer() {
       `}</style>
 
       <footer className="w-full">
-
         {/* ══════════════════════════
             CTA BAND — slim & original
         ══════════════════════════ */}
@@ -367,15 +397,23 @@ export default function Footer() {
             <div className="pf-cta-left">
               <p className="pf-cta-eyebrow">Start a project</p>
               <h2 className="pf-cta-heading">
-                Ready to tell{" "}
-                <em>your story?</em>
+                Ready to tell <em>your story?</em>
               </h2>
             </div>
 
             <div className="pf-cta-right">
               <Link href="/contact" className="pf-cta-btn">
                 Let&apos;s Connect
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  width="13"
+                  height="13"
+                >
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </Link>
@@ -390,11 +428,10 @@ export default function Footer() {
         <div className="pf-footer">
           <div className="pf-footer-inner">
             <div className="pf-footer-grid">
-
               {/* ── Brand ── */}
               <div className="pf-brand-col">
                 <Image
-                  src="/pitara_logo.png"
+                  src="https://res.cloudinary.com/dyslyp0if/image/upload/v1776341827/pitara_logo_oyr31i.png"
                   alt="Pitara Filmz"
                   width={130}
                   height={38}
@@ -414,7 +451,12 @@ export default function Footer() {
                 {/* Socials */}
                 <div className="pf-socials">
                   {socials.map((s) => (
-                    <a key={s.label} href={s.href} aria-label={s.label} className="pf-social-btn">
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      aria-label={s.label}
+                      className="pf-social-btn"
+                    >
                       {s.icon}
                     </a>
                   ))}
@@ -427,7 +469,9 @@ export default function Footer() {
                 <ul className="pf-list">
                   {navLinks.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="pf-link">{l.label}</Link>
+                      <Link href={l.href} className="pf-link">
+                        {l.label}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -464,12 +508,13 @@ export default function Footer() {
                   </li>
                 </ul>
               </div>
-
             </div>
 
             {/* Bottom bar */}
             <div className="pf-bottom">
-              <p className="pf-copy">© 2026 Pitara Filmz. All Rights Reserved.</p>
+              <p className="pf-copy">
+                © 2026 Pitara Filmz. All Rights Reserved.
+              </p>
               <div className="pf-legal">
                 {[
                   { label: "Terms & Conditions", href: "/terms" },
@@ -482,10 +527,8 @@ export default function Footer() {
                 ))}
               </div>
             </div>
-
           </div>
         </div>
-
       </footer>
     </>
   );

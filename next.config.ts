@@ -1,7 +1,14 @@
-// ✓ Production-ready — Pitara Filmz
 import type { NextConfig } from "next";
 
-/** Add `images.remotePatterns` here when using `next/image` with external URLs */
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+      },
+    ],
+  },
+};
 
 export default nextConfig;

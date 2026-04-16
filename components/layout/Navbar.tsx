@@ -157,9 +157,6 @@ export default function Navbar() {
               <span className="font-[var(--font-display)] italic text-[rgba(243,238,231,0.85)] flex-1 tracking-tight transition-all duration-300 group-hover:text-[var(--light)] group-hover:tracking-wide text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
                 {link.label}
               </span>
-              <span className="text-xl text-[rgba(243,238,231,0.15)] ml-auto transition-all duration-200 group-hover:text-orange-600 group-hover:translate-x-1 group-hover:-translate-y-1">
-                ↗
-              </span>
             </Link>
           ))}
         </nav>

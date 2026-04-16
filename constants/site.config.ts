@@ -15,7 +15,8 @@ export const siteConfig = {
     name: "Pitara Filmz",
     legalName: "Pitara Filmz",
     tagline: "Stories that move people.",
-    logoPath: "/pitara_logo.png",
+    logoPath:
+      "https://res.cloudinary.com/dyslyp0if/image/upload/v1776341827/pitara_logo_oyr31i.png",
     foundedYear: 2018,
     locale: "en_IN",
     baseUrl: "https://pitarafilmz.com",
@@ -23,7 +24,7 @@ export const siteConfig = {
 
   /** Home + inner pages hero / showreel */
   media: {
-    showreelUrl: "/showreel.mp4",
+    showreelUrl: "/Showreel-c.mp4",
     ogImagePath: "/og-image.jpg",
   },
 
@@ -140,24 +141,15 @@ export const siteConfig = {
     },
   ] satisfies Service[],
 
-  btsCategories: [
-    { id: "all", label: "All" },
-    { id: "on-set", label: "On Set" },
-    { id: "lighting", label: "Lighting" },
-    { id: "camera", label: "Camera" },
-    { id: "behind-camera", label: "Behind Camera" },
-    { id: "post", label: "Post" },
-  ] as const,
+  btsTabs: ["videos", "images", "reels"] as const,
 
   workFilters: [
     "All",
-    "Film",
-    "Corporate",
-    "Wedding",
-    "Music Video",
-    "Documentary",
+    "Devotional",
+    "Romantic",
+    "POP",
     "Commercial",
-    "Digital",
+    "Events",
   ] as const,
 
   workItems: [
@@ -166,105 +158,351 @@ export const siteConfig = {
       title: "Aaya Na Woh",
       client: "Deepanshi Nagar",
       category: "Music Video",
-      thumbnail: "/thumbnail.avif",
-      videoUrl: "/showreel.mp4",
-      tags: ["music", "narrative"],
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331781/1._Aaya_Na_Woh_dcqyax.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776331861/1._Aaya_Na_Woh_lkdfcp.mp4",
+      tags: ["Romantic", "POP"],
     },
     {
       id: "w2",
       title: "Brand Film",
       client: "Client Name",
       category: "Commercial",
-      thumbnail: "/thumbnail.avif",
-      videoUrl: "/showreel.mp4",
-      tags: ["brand", "tvc"],
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331867/2._SOHNEYA_hmx6fd.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776331933/2._SOHNEYA_alqhwz.mp4",
+      tags: ["Commercial"],
     },
     {
       id: "w3",
       title: "Corporate Story",
       client: "Client Name",
       category: "Corporate",
-      thumbnail: "/thumbnail.avif",
-      videoUrl: "/showreel.mp4",
-      tags: ["corporate"],
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331869/3._Rootho_Na_Aise_med6fr.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776331913/3._Rootho_Na_Aise_aljtts.mp4",
+      tags: ["Commercial"],
     },
     {
       id: "w4",
       title: "Wedding Highlights",
       client: "Client Name",
       category: "Wedding",
-      thumbnail: "/thumbnail.avif",
-      videoUrl: "/showreel.mp4",
-      tags: ["wedding"],
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331869/4._Without_you_-_HT_utx7en.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776331909/4._Without_you_-_HT_vp7qey.mp4",
+      tags: ["Events"],
     },
     {
       id: "w5",
       title: "Documentary Short",
       client: "Client Name",
       category: "Documentary",
-      thumbnail: "/thumbnail.avif",
-      videoUrl: "/showreel.mp4",
-      tags: ["doc"],
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331940/5._Ladli_Kishori_rijebk.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776332025/5._Ladli_Kishori_d2zbdd.mp4",
+      tags: ["Devotional"],
     },
     {
       id: "w6",
       title: "Product Launch",
       client: "Client Name",
       category: "Film",
-      thumbnail: "/thumbnail.avif",
-      videoUrl: "/showreel.mp4",
-      tags: ["launch"],
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331941/6._Hareya_woe4nk.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776332003/6._Hareya_xttur2.mp4",
+      tags: ["Commercial", "POP"],
+    },
+    {
+      id: "w7",
+      title: "Aaya Na Woh",
+      client: "Deepanshi Nagar",
+      category: "Music Video",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776334644/7._Hairatein_euewkq.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776334677/7._Hairatein_oweqva.mp4",
+      tags: ["Romantic", "POP"],
+    },
+    {
+      id: "w8",
+      title: "Brand Film",
+      client: "Client Name",
+      category: "Commercial",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776338375/8._Wajah_ervovr.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776337814/8._Wajah_viydfb.mp4",
+      tags: ["Commercial"],
+    },
+    {
+      id: "w9",
+      title: "Corporate Story",
+      client: "Client Name",
+      category: "Corporate",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776334683/9._Ram_Aayo_Re_wye8uu.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776334746/9._Ram_Aayo_Re_fpobzt.mp4",
+      tags: ["Commercial"],
+    },
+    {
+      id: "w10",
+      title: "Wedding Highlights",
+      client: "Client Name",
+      category: "Wedding",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776338165/10.Paatan_Thi_Patola_pnmf0j.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776338160/10.Paatan_Thi_Patola_a9smzh.mp4",
+      tags: ["Events"],
+    },
+    {
+      id: "w11",
+      title: "Documentary Short",
+      client: "Client Name",
+      category: "Documentary",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776334686/11._Mita_Do_uf8zce.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776334740/11._Mita_Do_nwdgdc.mp4",
+      tags: ["Devotional"],
+    },
+    {
+      id: "w12",
+      title: "Product Launch",
+      client: "Client Name",
+      category: "Film",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776334753/12._Soo_Jaana_w8nfg7.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776337298/12._Soo_Jaana_qmhvqm.mp4",
+      tags: ["Commercial", "POP"],
+    },
+    {
+      id: "w13",
+      title: "Aaya Na Woh",
+      client: "Deepanshi Nagar",
+      category: "Music Video",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776334755/13._Lagi_Preet_Kanha_ivtuqd.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776334827/13._Lagi_Preet_Kanha_r7joaj.mp4",
+      tags: ["Romantic", "POP"],
+    },
+    {
+      id: "w14",
+      title: "Brand Film",
+      client: "Client Name",
+      category: "Commercial",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776334757/14._Yaadan_Teriyaan_gcs1c6.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776334821/14._Yaadan_Teriyaan_upce8w.mp4",
+      tags: ["Commercial"],
+    },
+    {
+      id: "w15",
+      title: "Corporate Story",
+      client: "Client Name",
+      category: "Corporate",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776334760/15._Namami_Devi_Narmade_tnu2lq.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776334831/15._Namami_Devi_Narmade_rkxnig.mp4",
+      tags: ["Commercial"],
+    },
+    {
+      id: "w16",
+      title: "Wedding Highlights",
+      client: "Client Name",
+      category: "Wedding",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776334761/16._Kahe_Bana_Batiya_lup6gp.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776337215/16._Kahe_Bana_Batiya_ebc4bh.mp4",
+      tags: ["Events"],
+    },
+    {
+      id: "w17",
+      title: "Documentary Short",
+      client: "Client Name",
+      category: "Documentary",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776338938/17._Roshni_rmvtev.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776338969/17._Roshni_nnkhxm.mp4",
+      tags: ["Devotional"],
+    },
+    {
+      id: "w18",
+      title: "Product Launch",
+      client: "Client Name",
+      category: "Film",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776338974/18._Tu_Jo_Mila_ny8na6.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776339016/18._Tu_Jo_Mila_n4fsmz.mp4",
+      tags: ["Commercial", "POP"],
+    },
+    {
+      id: "w19",
+      title: "Aaya Na Woh",
+      client: "Deepanshi Nagar",
+      category: "Music Video",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776339382/19._Ye_Jaadu_woxzzx.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776339424/19._Ye_Jaadu_mjs709.mp4",
+      tags: ["Romantic", "POP"],
+    },
+    {
+      id: "w20",
+      title: "Brand Film",
+      client: "Client Name",
+      category: "Commercial",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776339430/20._Chori_Se_Chupke_se_pbvznz.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776339482/20._Chori_Se_Chupke_se_j8rnuq.mp4",
+      tags: ["Commercial"],
+    },
+    {
+      id: "w21",
+      title: "Corporate Story",
+      client: "Client Name",
+      category: "Corporate",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776339610/21._Naina_Kamaal_ycfdqr.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776339676/21._Naina_Kamaal_evwkpt.mp4",
+      tags: ["Commercial"],
+    },
+    {
+      id: "w22",
+      title: "Wedding Highlights",
+      client: "Client Name",
+      category: "Wedding",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776339682/22._Ghar_Aaja_om44qr.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776339783/22._Ghar_Aaja_udb3bn.mp4",
+      tags: ["Events"],
+    },
+    {
+      id: "w23",
+      title: "Documentary Short",
+      client: "Client Name",
+      category: "Documentary",
+      thumbnail:
+        "https://res.cloudinary.com/dyslyp0if/image/upload/v1776339683/23_ptcz1q.jpg",
+      videoUrl:
+        "https://res.cloudinary.com/dyslyp0if/video/upload/v1776339754/23_je57sb.mp4",
+      tags: ["Devotional"],
     },
   ] satisfies WorkItem[],
 
   btsItems: [
+    // ── VIDEOS (16:9) ──────────────────────────────────
     {
       id: "b1",
+      type: "video" as const,
       title: "Golden hour setup",
-      thumbnail: "/thumbnail.avif",
-      videoUrl: "/showreel.mp4",
+      thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776343416/Video_oc5f2j.png",
+      videoUrl: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776342955/Chanderi_high_bitrate_-_dhd2wi.mp4",
       projectRef: "Aaya Na Woh",
       categoryId: "lighting",
     },
     {
       id: "b2",
+      type: "video" as const,
       title: "Steadicam pass",
-      thumbnail: "/thumbnail.avif",
-      videoUrl: "/showreel.mp4",
+      thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776343416/Video_oc5f2j.png",
+      videoUrl: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776342955/Chanderi_high_bitrate_-_dhd2wi.mp4",
       projectRef: "Brand Film",
       categoryId: "camera",
     },
     {
       id: "b3",
+      type: "video" as const,
       title: "Director monitor",
-      thumbnail: "/thumbnail.avif",
-      videoUrl: "/showreel.mp4",
+      thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776343416/Video_oc5f2j.png",
+      videoUrl: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776342955/Chanderi_high_bitrate_-_dhd2wi.mp4",
       projectRef: "Corporate Story",
       categoryId: "on-set",
     },
+
+    // ── IMAGES (natural aspect ratio — vertical or horizontal) ─────────
+    {
+      id: "b10",
+      type: "image" as const,
+      title: "Set walk",
+      thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776342961/bts_hx48st.png",
+      videoUrl: "",
+      projectRef: "Brand Film",
+      categoryId: "on-set",
+    },
+    {
+      id: "b11",
+      type: "image" as const,
+      title: "Light meter reading",
+      thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776342961/bts_hx48st.png",
+      videoUrl: "",
+      projectRef: "Documentary",
+      categoryId: "lighting",
+    },
+    {
+      id: "b12",
+      type: "image" as const,
+      title: "Crew huddle",
+      thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776342961/bts_hx48st.png",
+      videoUrl: "",
+      projectRef: "Wedding Highlights",
+      categoryId: "behind-camera",
+    },
+
+    // ── REELS (9:16 portrait) ──────────────────────────────────────────
     {
       id: "b4",
+      type: "reel" as const,
       title: "Color session",
-      thumbnail: "/thumbnail.avif",
-      videoUrl: "/showreel.mp4",
+      thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776343291/videoframe_1116_vhwtzx.png",
+      videoUrl: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776342708/HT_Without_you_bts_chslda.mp4",
       projectRef: "Documentary Short",
       categoryId: "post",
     },
     {
       id: "b5",
-      title: "Crew huddle",
-      thumbnail: "/thumbnail.avif",
-      videoUrl: "/showreel.mp4",
+      type: "reel" as const,
+      title: "Crew huddle reel",
+      thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776343291/videoframe_1116_vhwtzx.png",
+      videoUrl: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776342708/HT_Without_you_bts_chslda.mp4",
       projectRef: "Wedding Highlights",
       categoryId: "behind-camera",
     },
     {
       id: "b6",
-      title: "Lens check",
-      thumbnail: "/thumbnail.avif",
-      videoUrl: "/showreel.mp4",
+      type: "reel" as const,
+      title: "Lens check reel",
+      thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776343291/videoframe_1116_vhwtzx.png",
+      videoUrl: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776342708/HT_Without_you_bts_chslda.mp4",
       projectRef: "Product Launch",
       categoryId: "camera",
+    },
+    {
+      id: "b16",
+      type: "reel" as const,
+      title: "Pre-roll lighting",
+      thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776343291/videoframe_1116_vhwtzx.png",
+      videoUrl: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776342708/HT_Without_you_bts_chslda.mp4",
+      projectRef: "Brand Film",
+      categoryId: "lighting",
     },
   ] satisfies BTSItem[],
 

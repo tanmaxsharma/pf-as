@@ -21,12 +21,14 @@ export interface WorkItem {
 
 export interface BTSItem {
   id: string;
+  type: "video" | "image" | "reel";  
   title: string;
   thumbnail: string;
   videoUrl: string;
   projectRef: string;
   categoryId: string;
 }
+ 
 
 export interface Testimonial {
   id: string;

@@ -86,9 +86,14 @@ export default function AboutPageView() {
   return (
     <>
       <PageHero
-        title={<>Our story — <em style={{ color: "#c0392b", fontStyle: "italic" }}>the why</em></>}
+        title={
+          <>
+            Our story —{" "}
+            <em style={{ color: "#c0392b", fontStyle: "italic" }}>the why</em>
+          </>
+        }
         subtitle="Founded in Jabalpur, Pitara Filmz crafts cinematic stories for brands, artists, and audiences who expect more than noise."
-        backgroundVideo={siteConfig.media.showreelUrl}
+        backgroundVideo="https://res.cloudinary.com/dyslyp0if/video/upload/v1776331897/Showreel-c_xgzml4.mp4"
       />
 
       <section style={section}>
@@ -129,8 +134,18 @@ export default function AboutPageView() {
                 pushing craft forward — the sweet spot between creativity and
                 effectiveness.
               </p>
-              <div style={{ marginTop: "1.5rem", display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-                <Tag label={`Est. ${siteConfig.studio.foundedYear}`} color="muted" />
+              <div
+                style={{
+                  marginTop: "1.5rem",
+                  display: "flex",
+                  gap: "0.75rem",
+                  flexWrap: "wrap",
+                }}
+              >
+                <Tag
+                  label={`Est. ${siteConfig.studio.foundedYear}`}
+                  color="muted"
+                />
                 <Tag label={siteConfig.studio.tagline} color="muted" />
               </div>
             </div>
@@ -145,7 +160,10 @@ export default function AboutPageView() {
               eyebrow="Values"
               title={
                 <>
-                  Principles we <em style={{ color: "#c0392b", fontStyle: "italic" }}>shoot by</em>
+                  Principles we{" "}
+                  <em style={{ color: "#c0392b", fontStyle: "italic" }}>
+                    shoot by
+                  </em>
                 </>
               }
               align="center"
@@ -190,7 +208,15 @@ export default function AboutPageView() {
               eyebrow="People"
               title={
                 <>
-                  The <em style={{ color: "rgba(243,238,231,0.55)", fontStyle: "italic" }}>team</em>
+                  The{" "}
+                  <em
+                    style={{
+                      color: "rgba(243,238,231,0.55)",
+                      fontStyle: "italic",
+                    }}
+                  >
+                    team
+                  </em>
                 </>
               }
               subtext="A tight-knit crew of directors, cinematographers, editors, and producers — aligned on one thing: stories that land."
@@ -275,11 +301,7 @@ export default function AboutPageView() {
 
       <section style={{ ...section, paddingBottom: "6rem" }}>
         <div style={container}>
-          <SectionHeading
-            eyebrow="Milestones"
-            title="Timeline"
-            align="left"
-          />
+          <SectionHeading eyebrow="Milestones" title="Timeline" align="left" />
           <div style={timeline}>
             {siteConfig.milestones.map((m) => (
               <div key={m.year}>
@@ -295,7 +317,13 @@ export default function AboutPageView() {
                 >
                   {m.year}
                 </p>
-                <p style={{ ...body, margin: "0.35rem 0 0 0", color: "var(--dark)" }}>
+                <p
+                  style={{
+                    ...body,
+                    margin: "0.35rem 0 0 0",
+                    color: "var(--dark)",
+                  }}
+                >
                   {m.label}
                 </p>
               </div>
