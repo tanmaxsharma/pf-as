@@ -1,10 +1,10 @@
 // ✓ Production-ready — Pitara Filmz
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { getLenis } from "@/lib/lenis";
 
 let gsapInitialized = false;
 
-/** Optional: ScrollSmoother is a members-only plugin; register only if available */
 function tryRegisterScrollSmoother(): void {
   if (typeof window === "undefined") return;
   try {
@@ -21,8 +21,32 @@ function tryRegisterScrollSmoother(): void {
 export function initGSAP(): void {
   if (typeof window === "undefined") return;
   if (gsapInitialized) return;
+
   gsap.registerPlugin(ScrollTrigger);
   tryRegisterScrollSmoother();
+
+  // Proxy ScrollTrigger to read scroll position from Lenis, not window
+  ScrollTrigger.scrollerProxy(document.documentElement, {
+    scrollTop(value?: number) {
+      const lenis = getLenis();
+      if (value !== undefined && lenis) {
+        lenis.scrollTo(value, { immediate: true });
+      }
+      return lenis ? lenis.scroll : window.scrollY;
+    },
+    getBoundingClientRect() {
+      return {
+        top: 0,
+        left: 0,
+        width: window.innerWidth,
+        height: window.innerHeight,
+      };
+    },
+    pinType: document.documentElement.style.transform ? "transform" : "fixed",
+  });
+
+  ScrollTrigger.defaults({ scroller: document.documentElement });
+
   gsapInitialized = true;
 }
 
@@ -82,7 +106,6 @@ export interface ClipPathRevealOptions {
   delay?: number;
   duration?: number;
   ease?: string;
-  /** inset(top right bottom left) start */
   fromClip?: string;
   toClip?: string;
 }

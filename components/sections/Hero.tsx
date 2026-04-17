@@ -1,15 +1,30 @@
 "use client";
 
-/* ─── Brand logos data ─── */
 const brandLogos = [
-  { src: "/tseries.jpg", alt: "T-Series" },
-  { src: "/saregama.png", alt: "Saregama" },
-  { src: "/tseries.jpg", alt: "T-Series" },
-  { src: "/saregama.png", alt: "Saregama" },
-  { src: "/tseries.jpg", alt: "T-Series" },
-  { src: "/saregama.png", alt: "Saregama" },
-  { src: "/tseries.jpg", alt: "T-Series" },
-  { src: "/saregama.png", alt: "Saregama" },
+  {
+    src: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776407937/1_lbez6g.png",
+    alt: "T-Series",
+  },
+  {
+    src: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776409382/6_a1tpun.png",
+    alt: "Saregama",
+  },
+  {
+    src: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776407937/2_hvyzeh.png",
+    alt: "T-Series",
+  },
+  {
+    src: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776407937/3_scejfw.png",
+    alt: "Saregama",
+  },
+  {
+    src: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776407937/4_mtjcs9.png",
+    alt: "T-Series",
+  },
+  {
+    src: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776407937/5_va9bvu.png",
+    alt: "Saregama",
+  },
 ];
 
 /* ─── Shared marquee strip (used on all breakpoints) ─── */
@@ -18,27 +33,31 @@ function BrandsStrip({ compact = false }: { compact?: boolean }) {
 
   return (
     <div
-      className="flex items-stretch overflow-hidden bg-[var(--dark)]"
+      className="flex items-stretch overflow-hidden bg-[var(--cream)]"
       style={{
         borderRadius: compact
-          ? "clamp(12px,2vw,16px)"
-          : "clamp(14px,1.5vw,20px)",
-        minHeight: compact ? "clamp(54px,10vw,70px)" : "clamp(80px,7vw,104px)",
+          ? "clamp(14px,2vw,18px)"
+          : "clamp(16px,1.5vw,24px)",
+        minHeight: compact ? "clamp(64px,12vw,84px)" : "clamp(96px,8vw,124px)",
+        boxShadow: "0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.05)",
       }}
     >
       {/* Label */}
       <div
         className="flex-shrink-0 flex flex-col justify-center"
-        style={{ padding: compact ? "0.75rem 1rem" : "1.25rem 2.5rem" }}
+        style={{ padding: compact ? "0.875rem 1.125rem" : "1.5rem 2.75rem" }}
       >
         <p
-          className="font-[var(--font-primary)] leading-tight m-0"
+          className="font-[var(--font-primary)] leading-snug m-0"
           style={{
             fontSize: compact
               ? "clamp(9px,2.2vw,11px)"
               : "clamp(11px,1vw,13px)",
-            color: "rgba(243,238,231,0.45)",
+            color: "rgba(17,17,17,0.5)",
             whiteSpace: "nowrap",
+            letterSpacing: "0.02em",
+            textTransform: "uppercase",
+            fontWeight: 500,
           }}
         >
           {compact ? (
@@ -60,7 +79,14 @@ function BrandsStrip({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* Divider */}
-      <div className="flex-shrink-0 w-px self-stretch bg-[rgba(243,238,231,0.1)]" />
+      <div
+        className="flex-shrink-0 self-stretch"
+        style={{
+          width: "1px",
+          margin: compact ? "0.875rem 0" : "1.25rem 0",
+          background: "rgba(0,0,0,0.1)",
+        }}
+      />
 
       {/* Marquee track */}
       <div className="flex-1 overflow-hidden relative min-w-0 brands-marquee-outer">
@@ -78,22 +104,32 @@ function BrandsStrip({ compact = false }: { compact?: boolean }) {
           {items.map((logo, i) => (
             <div
               key={i}
-              className="flex items-center justify-center h-full border-r border-[rgba(243,238,231,0.07)]"
+              className="flex items-center justify-center h-full"
               style={{
                 padding: compact
-                  ? "0 clamp(0.75rem,3vw,1.25rem)"
-                  : "0 clamp(1.25rem,3vw,3rem)",
+                  ? "0 clamp(1rem,3.5vw,1.5rem)"
+                  : "0 clamp(2rem,3.5vw,4rem)",
+                borderRight: "1px solid rgba(0,0,0,0.06)",
               }}
             >
               <img
                 src={logo.src}
                 alt={logo.alt}
                 draggable={false}
-                className="w-auto object-contain opacity-75 hover:opacity-100 transition-opacity duration-300"
+                className="w-auto object-contain"
                 style={{
                   height: compact
-                    ? "clamp(20px,4.5vw,34px)"
-                    : "clamp(30px,3.2vw,48px)",
+                    ? "clamp(32px,6vw,48px)"
+                    : "clamp(44px,4.5vw,68px)",
+                  transition: "transform 0.3s ease",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.transform =
+                    "scale(1.06)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.transform =
+                    "scale(1)";
                 }}
               />
             </div>
@@ -115,7 +151,7 @@ function BrandsStrip({ compact = false }: { compact?: boolean }) {
           }
         }
         .brands-marquee-inner {
-          animation: brandsMarquee 26s linear infinite;
+          animation: brandsMarquee 28s linear infinite;
         }
         .brands-marquee-outer {
           position: relative;
@@ -127,15 +163,15 @@ function BrandsStrip({ compact = false }: { compact?: boolean }) {
           bottom: 0;
           pointer-events: none;
           z-index: 2;
-          width: clamp(30px, 5vw, 70px);
+          width: clamp(40px, 6vw, 80px);
         }
         .brands-fade-l {
           left: 0;
-          background: linear-gradient(to right, #1a1008, transparent);
+          background: linear-gradient(to right, var(--cream) 20%, transparent);
         }
         .brands-fade-r {
           right: 0;
-          background: linear-gradient(to left, #1a1008, transparent);
+          background: linear-gradient(to left, var(--cream) 20%, transparent);
         }
       `}</style>
     </div>
@@ -175,16 +211,13 @@ export default function Hero() {
           >
             <video
               className="absolute inset-0 w-full h-full object-cover transition duration-[1400ms] ease-out hover:scale-[1.03]"
-              // 👉 Cloudinary video URL
               src="https://res.cloudinary.com/dyslyp0if/video/upload/v1776331897/Showreel-c_xgzml4.mp4"
-              // 👉 Cloudinary thumbnail image
               poster="https://res.cloudinary.com/dyslyp0if/image/upload/v1776332117/Showthumb_xm8bvy.png"
               autoPlay
               muted
               loop
               playsInline
             />
-
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
@@ -225,7 +258,7 @@ export default function Hero() {
             <span>Award-winning Video Production Studio</span>
           </div>
 
-          {/* Video — fills all space between eyebrow and brands */}
+          {/* Video */}
           <div
             className="relative w-full flex-1 rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden"
             style={{ boxShadow: "0 16px 50px rgba(0,0,0,0.2)" }}

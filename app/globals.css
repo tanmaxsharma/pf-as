@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-/* REMOVE google import (you are using next/font already) */
-
 :root {
   --cream: #f3eee7;
   --cream-alt: #ede8e0;
@@ -10,16 +8,42 @@
   --footer-dark: #0a0806;
   --orange: #c0392b;
   --orange-hover: #a93226;
-  /* Match the navbar height (Tailwind `h-16` = 64px) */
   --nav-h: 64px;
-
-  --light: #ffffff; /* FIXED */
-
+  --light: #ffffff;
   --font-primary: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
 }
 
-/* global section system */
+/* ─── Lenis smooth scroll resets ──────────────────────────────────────────── */
+
+/* Let Lenis control height — don't fight it with html/body overflow */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* Kill native smooth scroll — Lenis handles this entirely */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Scrollable inner elements (e.g. modals) opt out of Lenis */
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* When Lenis is stopped (e.g. menu open), lock the page */
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Prevent iframes from capturing scroll events mid-scroll */
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ─── Global section system ────────────────────────────────────────────────── */
+
 .section {
   @apply py-16 md:py-24;
 }

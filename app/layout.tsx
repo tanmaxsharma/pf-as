@@ -4,6 +4,9 @@ import "./globals.css";
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import SmoothScroll from "@/components/layout/SmoothScroll";
+import AnchorHandler from "@/components/layout/AnchorHandler";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -19,14 +22,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={poppins.className}>
       <body>
-        {/* Global Header */}
-        <Navbar />
-
-        {/* Page Content */}
-        <main>{children}</main>
-
-        {/* Global Footer */}
-        <Footer />
+        <SmoothScroll>
+          <AnchorHandler />
+          <ScrollProgress />
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );
