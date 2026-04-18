@@ -1,53 +1,280 @@
 @import "tailwindcss";
 
+/* ─── Design tokens ─────────────────────────────────────────────────────────── */
 :root {
-  --cream: #f3eee7;
-  --cream-alt: #ede8e0;
-  --dark: #1a1008;
-  --dark-section: #0d0b07;
-  --footer-dark: #0a0806;
-  --orange: #c0392b;
-  --orange-hover: #a93226;
-  --nav-h: 64px;
-  --light: #ffffff;
-  --font-primary: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
+  --cream:          #f3eee7;
+  --cream-alt:      #ede8e0;
+  --dark:           #1a1008;
+  --dark-section:   #0d0b07;
+  --footer-dark:    #0a0806;
+  --orange:         #c0392b;
+  --orange-hover:   #a93226;
+  --nav-h:          64px;
+  --light:          #ffffff;
+  --font-primary:   "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display:   Georgia, "Times New Roman", serif;
+
+  /* ── Preloader tokens ───────────────────────────────────────────────────── */
+  --pl-bg-start:        #0a0a0f;
+  --pl-bg-mid:          #0f0f1a;
+  --pl-bg-end:          #070710;
+  --pl-bar-h:           2px;
+  --pl-bar-color:       #ffffff;
+  --pl-bar-glow:        rgba(255, 255, 255, 0.35);
+  --pl-glow-color:      rgba(192, 57, 43, 0.22); /* brand orange tint */
+  --pl-pct-color:       rgba(255, 255, 255, 0.5);
+  --pl-pct-size:        0.6rem;
+  --pl-pct-ls:          0.25em;
+  --pl-grain-opacity:   0.03;
+  --curtain-duration:   0.65s;
+  --curtain-ease:       cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* ─── Lenis smooth scroll resets ──────────────────────────────────────────── */
-
-/* Let Lenis control height — don't fight it with html/body overflow */
+/* ─── Lenis smooth scroll resets ─────────────────────────────────────────────*/
 html.lenis,
 html.lenis body {
   height: auto;
 }
 
-/* Kill native smooth scroll — Lenis handles this entirely */
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
 
-/* Scrollable inner elements (e.g. modals) opt out of Lenis */
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
 
-/* When Lenis is stopped (e.g. menu open), lock the page */
 .lenis.lenis-stopped {
   overflow: hidden;
 }
 
-/* Prevent iframes from capturing scroll events mid-scroll */
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
 
-/* ─── Global section system ────────────────────────────────────────────────── */
-
+/* ─── Global section system ──────────────────────────────────────────────────*/
 .section {
   @apply py-16 md:py-24;
 }
 
 .container {
   @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* ─── Page content reveal ────────────────────────────────────────────────────
+   Wraps the entire app inside RootProviders.
+   Starts invisible, transitions to opacity-1 once preloader fires onComplete.
+   Uses visibility:hidden (not display:none) so the DOM is already painted
+   and Lenis / Navbar can measure heights before the fade-in.
+──────────────────────────────────────────────────────────────────────────── */
+.page-content-wrap {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.page-content-wrap.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.45s ease, visibility 0s linear 0s;
+}
+
+/* ─── Preloader ──────────────────────────────────────────────────────────────*/
+
+/* Root overlay */
+.pl-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 40%,
+    var(--pl-bg-mid),
+    var(--pl-bg-start) 60%,
+    var(--pl-bg-end)
+  );
+  animation: pl-enter 0.25s ease-out both;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Upward curtain exit */
+.pl-root[data-exiting] {
+  animation: pl-curtain var(--curtain-duration) var(--curtain-ease) both;
+}
+
+@keyframes pl-enter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pl-curtain {
+  from { transform: translateY(0);     }
+  to   { transform: translateY(-100%); }
+}
+
+/* Noise grain — pure CSS, zero JS */
+.pl-grain {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: var(--pl-grain-opacity);
+  animation: pl-grain-drift 8s steps(2) infinite;
+}
+
+@keyframes pl-grain-drift {
+  0%   { transform: translate(0,    0);   }
+  25%  { transform: translate(-2px, 1px); }
+  50%  { transform: translate(1px, -2px); }
+  75%  { transform: translate(-1px, 2px); }
+  100% { transform: translate(0,    0);   }
+}
+
+/* Logo wrapper */
+.pl-logo-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4rem;
+}
+
+/* Ambient glow disc */
+.pl-glow {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--pl-glow-color);
+  filter: blur(48px);
+  animation: pl-glow-pulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pl-glow-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1);    }
+  50%       { opacity: 1;   transform: scale(1.15); }
+}
+
+/* Logo image */
+.pl-logo {
+  position: relative;
+  width: clamp(72px, 16vw, 120px);
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  animation: pl-logo-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.12));
+}
+
+@keyframes pl-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+    filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.12));
+  }
+}
+
+/* Footer: track + percentage */
+.pl-footer {
+  position: absolute;
+  bottom: clamp(2rem, 6vh, 3.5rem);
+  left: clamp(2rem, 8vw, 5rem);
+  right: clamp(2rem, 8vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  animation: pl-footer-in 0.6s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pl-footer-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* Track */
+.pl-track {
+  position: relative;
+  width: 100%;
+  height: var(--pl-bar-h);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+/* Filled portion */
+.pl-fill {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  background: var(--pl-bar-color);
+  border-radius: 999px;
+  box-shadow: 0 0 8px var(--pl-bar-glow);
+  will-change: width;
+}
+
+/* Shimmer dot at leading edge */
+.pl-shimmer {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 4px rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  will-change: left;
+}
+
+/* Percentage text */
+.pl-pct {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1em;
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: var(--pl-pct-size);
+  letter-spacing: var(--pl-pct-ls);
+  color: var(--pl-pct-color);
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-pct-num {
+  display: inline-block;
+  min-width: 2.8ch;
+  text-align: right;
+}
+
+.pl-pct-sign {
+  opacity: 0.6;
+}
+
+/* ─── Reduced motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .pl-logo,
+  .pl-footer,
+  .pl-glow,
+  .pl-grain {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pl-root[data-exiting] {
+    animation: pl-fade-out 0.3s ease both;
+  }
+
+  @keyframes pl-fade-out {
+    to { opacity: 0; }
+  }
 }

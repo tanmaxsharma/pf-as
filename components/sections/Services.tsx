@@ -143,7 +143,7 @@ export default function Services() {
               color: "rgba(243,238,231,0.3)",
             }}
           >
-            We are a full-service video production studio based in Jabalpur.
+            We are a full-service video production studio based in Jabalpur, M.P.
             From concept to delivery, we handle every frame with intention,
             craft, and cinematic precision.
           </p>

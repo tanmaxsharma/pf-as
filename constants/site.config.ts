@@ -75,7 +75,7 @@ export const siteConfig = {
   seo: {
     title: "Pitara Filmz — Video Production Studio",
     description:
-      "Pitara Filmz is a full-service video production studio based in Jabalpur, India. We craft commercials, corporate films, documentaries, and music videos that move people.",
+      "Pitara Filmz is a full-service video production studio based in Jabalpur, M.P, India. We craft commercials, corporate films, documentaries, and music videos that move people.",
     ogImage: "/og-image.jpg",
     keywords: [
       "video production",
@@ -146,10 +146,10 @@ export const siteConfig = {
   workFilters: [
     "All",
     "Devotional",
-    "Romantic",
-    "POP",
-    "Commercial",
+    "Music Vidoes",
+    "Concerts",
     "Events",
+    "Commercial",
   ] as const,
 
   workItems: [
@@ -575,7 +575,7 @@ export const siteConfig = {
   ],
 
   milestones: [
-    { year: "2018", label: "Founded in Jabalpur" },
+    { year: "2018", label: "Founded in Jabalpur, M.P" },
     { year: "2020", label: "First national brand campaign" },
     { year: "2023", label: "Expanded documentary & wedding slate" },
     { year: "2026", label: "Studio facility & color suite upgrade" },

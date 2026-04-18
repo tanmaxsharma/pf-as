@@ -53,6 +53,30 @@ const works = [
     client: "Client Name",
     category: "Music Video",
   },
+  {
+    id: 7,
+    thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331869/4._Without_you_-_HT_utx7en.jpg",
+    video: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776331909/4._Without_you_-_HT_vp7qey.mp4",
+    title: "Without You",
+    client: "Client Name",
+    category: "Music Video",
+  },
+  {
+    id: 8,
+    thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331940/5._Ladli_Kishori_rijebk.jpg",
+    video: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776332025/5._Ladli_Kishori_d2zbdd.mp4",
+    title: "Ladli Kishori",
+    client: "Client Name",
+    category: "Music Video",
+  },
+  {
+    id: 9,
+    thumbnail: "https://res.cloudinary.com/dyslyp0if/image/upload/v1776331941/6._Hareya_woe4nk.jpg",
+    video: "https://res.cloudinary.com/dyslyp0if/video/upload/v1776332003/6._Hareya_xttur2.mp4",
+    title: "Hareya",
+    client: "Client Name",
+    category: "Music Video",
+  },
 ];
 
 /* ─────────────────────────────────────────

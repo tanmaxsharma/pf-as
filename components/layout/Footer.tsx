@@ -86,450 +86,188 @@ const socials = [
 
 export default function Footer() {
   return (
-    <>
-      <style>{`
+    <footer className="w-full">
+      {/* CTA BAND */}
+      <div className="bg-[#f3eee7] py-0 px-8 pb-12 md:px-4 md:pb-9">
+        <div className="max-w-[1280px] mx-auto bg-[#1a1008] rounded-[18px] px-9 py-7 flex items-center justify-between gap-6 relative overflow-hidden md:flex-col md:items-start md:gap-5 md:px-5 md:py-6 md:rounded-[14px]">
+          {/* Subtle right-side glow */}
+          <div className="absolute right-[-40px] top-1/2 -translate-y-1/2 w-[220px] h-[220px] rounded-full bg-[radial-gradient(circle,rgba(234,88,12,0.10)_0%,transparent_70%)] pointer-events-none" />
 
-        /* ════════════════════════════════
-           CTA BAND
-        ════════════════════════════════ */
-        .pf-cta-wrap {
-          background: var(--cream);
-          padding: 0 32px 48px;
-        }
-        .pf-cta-band {
-          max-width: 1280px;
-          margin: 0 auto;
-          background: #1a1008;
-          border-radius: 18px;
-          padding: 28px 36px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 24px;
-          position: relative;
-          overflow: hidden;
-        }
-        /* subtle right-side glow */
-        .pf-cta-band::after {
-          content: '';
-          position: absolute;
-          right: -40px;
-          top: 50%;
-          transform: translateY(-50%);
-          width: 220px;
-          height: 220px;
-          border-radius: 50%;
-          background: radial-gradient(circle, rgba(234,88,12,0.10) 0%, transparent 70%);
-          pointer-events: none;
-        }
+          {/* Left Content */}
+          <div className="relative z-10 flex flex-col gap-1.5">
+            <p className="font-primary text-[10px] font-bold tracking-[0.2em] uppercase text-[#f3eee7]/30">
+              Start a project
+            </p>
+            <h2 className="font-display text-[clamp(22px,3vw,32px)] font-bold text-[#f3eee7] tracking-[-0.02em] leading-[1.15] m-0">
+              Ready to tell <em className="italic text-[#f3eee7]/45">your story?</em>
+            </h2>
+          </div>
 
-        .pf-cta-left {
-          display: flex;
-          flex-direction: column;
-          gap: 5px;
-          position: relative;
-          z-index: 1;
-        }
-        .pf-cta-eyebrow {
-          font-family: var(--font-primary);
-          font-size: 10px;
-          font-weight: 700;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
-          color: rgba(243,238,231,0.3);
-        }
-        .pf-cta-heading {
-          font-family: var(--font-display);
-          font-size: clamp(22px, 3vw, 32px);
-          font-weight: 700;
-          color: #f3eee7;
-          letter-spacing: -0.02em;
-          line-height: 1.15;
-          margin: 0;
-        }
-        .pf-cta-heading em {
-          font-style: italic;
-          color: rgba(243,238,231,0.45);
-        }
-
-        .pf-cta-right {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-end;
-          gap: 8px;
-          position: relative;
-          z-index: 1;
-          flex-shrink: 0;
-        }
-        .pf-cta-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 10px;
-          padding: 13px 28px;
-          background: #ea580c;
-          color: #fff;
-          font-family: var(--font-primary);
-          font-size: 10.5px;
-          font-weight: 700;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          border-radius: 100px;
-          text-decoration: none;
-          white-space: nowrap;
-          box-shadow: 0 6px 24px rgba(234,88,12,0.30);
-          transition: background 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease, gap 0.2s ease;
-        }
-        .pf-cta-btn:hover {
-          background: #c2410c;
-          transform: translateY(-1px);
-          box-shadow: 0 10px 32px rgba(234,88,12,0.40);
-          gap: 14px;
-        }
-        .pf-cta-btn svg { transition: transform 0.2s ease; }
-        .pf-cta-btn:hover svg { transform: translateX(2px); }
-
-        .pf-cta-note {
-          font-family: var(--font-primary);
-          font-size: 10px;
-          color: rgba(243,238,231,0.22);
-          letter-spacing: 0.03em;
-          
-        }
-
-        /* ════════════════════════════════
-           FOOTER BODY
-        ════════════════════════════════ */
-        .pf-footer {
-          background: #0d0d0d;
-          position: relative;
-        }
-        /* noise texture */
-        .pf-footer::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
-          pointer-events: none;
-          z-index: 0;
-        }
-        .pf-footer-inner {
-          position: relative;
-          z-index: 1;
-          max-width: 1280px;
-          margin: 0 auto;
-          padding: 60px 32px 0;
-        }
-
-        /* grid */
-        .pf-footer-grid {
-          display: grid;
-          grid-template-columns: 1.8fr 1fr 1fr 1.3fr;
-          gap: 48px 32px;
-          padding-bottom: 48px;
-          border-bottom: 1px solid rgba(243,238,231,0.06);
-        }
-
-        /* brand */
-        .pf-logo {
-          height: 38px;
-          width: auto;
-          object-fit: contain;
-          display: block;
-          margin-bottom: 14px;
-        }
-        .pf-brand-desc {
-          font-family: var(--font-primary);
-          font-size: 12.5px;
-          line-height: 1.75;
-          color: rgba(243,238,231,0.32);
-          max-width: 210px;
-          margin-bottom: 22px;
-        }
-
-        /* availability pill */
-        .pf-avail {
-          display: inline-flex;
-          align-items: center;
-          gap: 7px;
-          padding: 6px 12px;
-          border-radius: 100px;
-          background: rgba(34,197,94,0.07);
-          border: 1px solid rgba(34,197,94,0.14);
-          margin-bottom: 20px;
-        }
-        .pf-avail-dot {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background: #22c55e;
-          box-shadow: 0 0 6px rgba(34,197,94,0.55);
-          flex-shrink: 0;
-        }
-        .pf-avail-text {
-          font-family: var(--font-primary);
-          font-size: 10.5px;
-          color: rgba(34,197,94,0.65);
-          letter-spacing: 0.04em;
-        }
-
-        /* socials */
-        .pf-socials { display: flex; gap: 7px; }
-        .pf-social-btn {
-          width: 33px;
-          height: 33px;
-          border-radius: 9px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: rgba(243,238,231,0.38);
-          background: rgba(243,238,231,0.05);
-          border: 1px solid rgba(243,238,231,0.07);
-          text-decoration: none;
-          transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
-        }
-        .pf-social-btn:hover {
-          background: #ea580c;
-          color: #fff;
-          border-color: #ea580c;
-          transform: translateY(-2px);
-        }
-
-        /* column title */
-        .pf-col-title {
-          font-family: var(--font-primary);
-          font-size: 10px;
-          font-weight: 700;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: rgba(243,238,231,0.2);
-          margin: 0 0 18px 0;
-          padding-bottom: 10px;
-          border-bottom: 1px solid rgba(243,238,231,0.06);
-        }
-
-        /* links */
-        .pf-list {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-        }
-        .pf-link {
-          font-family: var(--font-primary);
-          font-size: 13px;
-          color: rgba(243,238,231,0.42);
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 0;
-          transition: color 0.2s, padding-left 0.2s;
-          padding-left: 0;
-        }
-        .pf-link:hover {
-          color: rgba(243,238,231,0.85);
-          padding-left: 4px;
-        }
-        .pf-plain {
-          font-family: var(--font-primary);
-          font-size: 13px;
-          color: rgba(243,238,231,0.35);
-        }
-
-        /* bottom bar */
-        .pf-bottom {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 12px;
-          padding: 18px 0 22px;
-        }
-        .pf-copy {
-          font-family: var(--font-primary);
-          font-size: 11px;
-          color: rgba(243,238,231,0.15);
-        }
-        .pf-legal { display: flex; gap: 20px; flex-wrap: wrap; }
-        .pf-legal-link {
-          font-family: var(--font-primary);
-          font-size: 11px;
-          color: rgba(243,238,231,0.18);
-          text-decoration: none;
-          transition: color 0.2s;
-        }
-        .pf-legal-link:hover { color: rgba(243,238,231,0.5); }
-
-        /* ── Mobile ── */
-        @media (max-width: 768px) {
-          .pf-cta-wrap { padding: 0 16px 36px; }
-          .pf-cta-band {
-            padding: 22px 20px;
-            border-radius: 14px;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 18px;
-          }
-          .pf-cta-right { align-items: flex-start; }
-          .pf-cta-heading { font-size: 22px; }
-
-          .pf-footer-inner { padding: 44px 16px 0; }
-          .pf-footer-grid {
-            grid-template-columns: 1fr 1fr;
-            gap: 32px 20px;
-          }
-          .pf-brand-col { grid-column: 1 / -1; }
-          .pf-brand-desc { max-width: 100%; }
-        }
-        @media (max-width: 420px) {
-          .pf-footer-grid { grid-template-columns: 1fr; }
-          .pf-brand-col { grid-column: auto; }
-        }
-      `}</style>
-
-      <footer className="w-full">
-        {/* ══════════════════════════
-            CTA BAND — slim & original
-        ══════════════════════════ */}
-        <div className="pf-cta-wrap">
-          <div className="pf-cta-band">
-            <div className="pf-cta-left">
-              <p className="pf-cta-eyebrow">Start a project</p>
-              <h2 className="pf-cta-heading">
-                Ready to tell <em>your story?</em>
-              </h2>
-            </div>
-
-            <div className="pf-cta-right">
-              <Link href="/contact" className="pf-cta-btn">
-                Let&apos;s Connect
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  width="13"
-                  height="13"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </Link>
-              <span className="pf-cta-note">Response within 24 hours</span>
-            </div>
+          {/* Right Content */}
+          <div className="relative z-10 flex flex-col items-end gap-2 md:items-start flex-shrink-0">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2.5 px-7 py-[13px] bg-[#ea580c] text-white font-primary text-[10.5px] font-bold tracking-[0.16em] uppercase rounded-full shadow-[0_6px_24px_rgba(234,88,12,0.30)] transition-all duration-200 hover:bg-[#c2410c] hover:-translate-y-px hover:shadow-[0_10px_32px_rgba(234,88,12,0.40)] hover:gap-3.5"
+            >
+              Let&apos;s Connect
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-[13px] h-[13px] transition-transform group-hover:translate-x-0.5"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </Link>
+            <span className="font-primary text-[10px] text-[#f3eee7]/22 tracking-[0.03em]">
+              Response within 24 hours
+            </span>
           </div>
         </div>
+      </div>
 
-        {/* ══════════════════════════
-            MAIN FOOTER
-        ══════════════════════════ */}
-        <div className="pf-footer">
-          <div className="pf-footer-inner">
-            <div className="pf-footer-grid">
-              {/* ── Brand ── */}
-              <div className="pf-brand-col">
-                <Image
-                  src="https://res.cloudinary.com/dyslyp0if/image/upload/v1776341827/pitara_logo_oyr31i.png"
-                  alt="Pitara Filmz"
-                  width={130}
-                  height={38}
-                  className="pf-logo"
-                />
-                <p className="pf-brand-desc">
-                  A full-service video production studio crafting cinematic
-                  stories from Jabalpur, India.
-                </p>
+      {/* MAIN FOOTER */}
+      <div className="bg-[#0d0d0d] relative">
+        {/* Noise Texture Overlay */}
+        <div
+          className="absolute inset-0 pointer-events-none z-0"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E")`,
+          }}
+        />
 
-                {/* Availability */}
-                <div className="pf-avail">
-                  <span className="pf-avail-dot" />
-                  <span className="pf-avail-text">Available for projects</span>
-                </div>
+        <div className="relative z-10 max-w-[1280px] mx-auto px-8 pt-15 pb-0 md:px-4 md:pt-11">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1.3fr] gap-x-8 gap-y-12 pb-12 border-b border-[#f3eee7]/6">
+            {/* Brand Column */}
+            <div className="lg:col-span-1 md:col-span-2">
+              <Image
+                src="https://res.cloudinary.com/dyslyp0if/image/upload/v1776341827/pitara_logo_oyr31i.png"
+                alt="Pitara Filmz"
+                width={130}
+                height={38}
+                className="h-[38px] w-auto object-contain block mb-3.5"
+              />
 
-                {/* Socials */}
-                <div className="pf-socials">
-                  {socials.map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.href}
-                      aria-label={s.label}
-                      className="pf-social-btn"
-                    >
-                      {s.icon}
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              {/* ── Navigation ── */}
-              <div>
-                <p className="pf-col-title">Navigate</p>
-                <ul className="pf-list">
-                  {navLinks.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href} className="pf-link">
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* ── Services ── */}
-              <div>
-                <p className="pf-col-title">Services</p>
-                <ul className="pf-list">
-                  {services.map((s) => (
-                    <li key={s}>
-                      <span className="pf-plain">{s}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* ── Contact ── */}
-              <div>
-                <p className="pf-col-title">Contact</p>
-                <ul className="pf-list">
-                  <li>
-                    <a href="mailto:hey@pitarafilmz.com" className="pf-link">
-                      hey@pitarafilmz.com
-                    </a>
-                  </li>
-                  <li>
-                    <a href="tel:+919000000000" className="pf-link">
-                      +91 90000 00000
-                    </a>
-                  </li>
-                  <li>
-                    <span className="pf-plain">Jabalpur, MP, India</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Bottom bar */}
-            <div className="pf-bottom">
-              <p className="pf-copy">
-                © 2026 Pitara Filmz. All Rights Reserved.
+              <p className="font-primary text-[12.5px] leading-[1.75] text-[#f3eee7]/32 max-w-[210px] mb-6 md:max-w-full">
+                A full-service video production studio crafting <br /> cinematic stories from M.P, India.
               </p>
-              <div className="pf-legal">
-                {[
-                  { label: "Terms & Conditions", href: "/terms" },
-                  { label: "Privacy Policy", href: "/privacy" },
-                  { label: "Disclosures", href: "/disclosures" },
-                ].map((l) => (
-                  <Link key={l.href} href={l.href} className="pf-legal-link">
-                    {l.label}
-                  </Link>
+
+              {/* Availability */}
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#22c55e]/7 border border-[#22c55e]/14 mb-5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] shadow-[0_0_6px_rgba(34,197,94,0.55)]" />
+                <span className="font-primary text-[10.5px] text-[#22c55e]/65 tracking-[0.04em]">
+                  Available for projects
+                </span>
+              </div>
+
+              {/* Socials */}
+              <div className="flex gap-2">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    aria-label={s.label}
+                    className="w-[33px] h-[33px] rounded-[9px] flex items-center justify-center text-[#f3eee7]/38 bg-[#f3eee7]/5 border border-[#f3eee7]/7 hover:bg-[#ea580c] hover:text-white hover:border-[#ea580c] transition-all duration-200 hover:-translate-y-0.5"
+                  >
+                    {s.icon}
+                  </a>
                 ))}
               </div>
             </div>
+
+            {/* Navigate */}
+            <div>
+              <p className="font-primary text-[10px] font-bold tracking-[0.18em] uppercase text-[#f3eee7]/20 mb-4.5 pb-2.5 border-b border-[#f3eee7]/6">
+                Navigate
+              </p>
+              <ul className="flex flex-col gap-3">
+                {navLinks.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className="font-primary text-[13px] text-[#f3eee7]/42 hover:text-[#f3eee7]/85 transition-all duration-200 hover:pl-1"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Services */}
+            <div>
+              <p className="font-primary text-[10px] font-bold tracking-[0.18em] uppercase text-[#f3eee7]/20 mb-4.5 pb-2.5 border-b border-[#f3eee7]/6">
+                Services
+              </p>
+              <ul className="flex flex-col gap-3">
+                {services.map((s) => (
+                  <li key={s}>
+                    <span className="font-primary text-[13px] text-[#f3eee7]/35">
+                      {s}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Contact */}
+            <div>
+              <p className="font-primary text-[10px] font-bold tracking-[0.18em] uppercase text-[#f3eee7]/20 mb-4.5 pb-2.5 border-b border-[#f3eee7]/6">
+                Contact
+              </p>
+              <ul className="flex flex-col gap-3">
+                <li>
+                  <a
+                    href="mailto:hey@pitarafilmz.com"
+                    className="font-primary text-[13px] text-[#f3eee7]/42 hover:text-[#f3eee7]/85 transition-all duration-200 hover:pl-1"
+                  >
+                    hey@pitarafilmz.com
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="tel:+919000000000"
+                    className="font-primary text-[13px] text-[#f3eee7]/42 hover:text-[#f3eee7]/85 transition-all duration-200 hover:pl-1"
+                  >
+                    +91 8319194345
+                  </a>
+                </li>
+                <li>
+                  <span className="font-primary text-[13px] text-[#f3eee7]/35">
+                    Jabalpur, MP, India
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom Bar */}
+          <div className="flex items-center justify-between flex-wrap gap-3 py-4.5 pb-6">
+            <p className="font-primary text-[11px] text-[#f3eee7]/15">
+              © 2026 Pitara Filmz. All Rights Reserved.
+            </p>
+
+            <div className="flex gap-5 flex-wrap">
+              {[
+                { label: "Terms & Conditions", href: "/terms" },
+                { label: "Privacy Policy", href: "/privacy" },
+                { label: "Disclosures", href: "/disclosures" },
+              ].map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="font-primary text-[11px] text-[#f3eee7]/18 hover:text-[#f3eee7]/50 transition-colors"
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 }

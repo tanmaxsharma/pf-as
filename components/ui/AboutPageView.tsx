@@ -17,28 +17,10 @@ const section: CSSProperties = {
   background: "var(--cream)",
 };
 
-const darkSection: CSSProperties = {
-  ...section,
-  background: "var(--dark-section)",
-  color: "var(--light)",
-};
-
 const container: CSSProperties = {
   maxWidth: "80rem",
   margin: "0 auto",
 };
-
-/* ─── Story section ───────────────────────────────────────────────────── */
-
-const storyGrid: CSSProperties = {
-  display: "grid",
-  gridTemplateColumns: "1fr 1fr",
-  gap: "4rem",
-  alignItems: "start",
-};
-
-// Responsive override injected via <style> below
-const storyGridResponsiveClass = "story-grid";
 
 const body: CSSProperties = {
   fontFamily: "var(--font-primary)",
@@ -46,8 +28,6 @@ const body: CSSProperties = {
   lineHeight: 1.8,
   color: "rgba(26, 16, 8, 0.65)",
 };
-
-/* ─── Values ──────────────────────────────────────────────────────────── */
 
 const valueGrid: CSSProperties = {
   display: "grid",
@@ -63,75 +43,153 @@ const valueCard: CSSProperties = {
   boxShadow: "0 18px 50px rgba(26, 16, 8, 0.06)",
 };
 
-/* ─── Team ────────────────────────────────────────────────────────────── */
+/* ─── Cloudinary image URLs ───────────────────────────────────────────── */
 
-const teamGrid: CSSProperties = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-  gap: "1.5rem",
-};
+/**
+ * DESKTOP — 42% column width, portrait frame (3:4)
+ * c_fill + g_face auto-centers on Ashish's face from the 16:9 BTS shot
+ */
+const FOUNDER_IMG_DESKTOP =
+  "https://res.cloudinary.com/dyslyp0if/image/upload/v1776537223/Founder_jlbnh3.jpg";
 
-const card: CSSProperties = {
-  borderRadius: "1rem",
-  overflow: "hidden",
-  background: "var(--cream-alt)",
-  border: "1px solid rgba(26, 16, 8, 0.06)",
-};
-
-/* ─── Timeline ────────────────────────────────────────────────────────── */
-
-const timelineWrap: CSSProperties = {
-  position: "relative",
-  paddingLeft: "2.5rem",
-};
-
-const timelineLine: CSSProperties = {
-  position: "absolute",
-  left: "0.55rem",
-  top: "0.6rem",
-  bottom: "0",
-  width: "2px",
-  backgroundImage:
-    "repeating-linear-gradient(to bottom, rgba(192,57,43,0.45) 0px, rgba(192,57,43,0.45) 6px, transparent 6px, transparent 14px)",
-};
+/**
+ * MOBILE — full-width stacked view, tall portrait (2:3)
+ * Tighter crop + higher g_face gravity so subject fills the frame better
+ * on narrow screens. Swap this URL to any other Cloudinary image if desired.
+ */
+const FOUNDER_IMG_MOBILE =
+  "https://res.cloudinary.com/dyslyp0if/image/upload/v1776537223/Founder_jlbnh3.jpg";
 
 /* ─── Component ───────────────────────────────────────────────────────── */
 
 export default function AboutPageView() {
-  const storyRef = useRef<HTMLDivElement>(null);
-  const valuesRef = useRef<HTMLDivElement>(null);
-  const teamRef = useRef<HTMLDivElement>(null);
+  const storyRef   = useRef<HTMLDivElement>(null);
+  const valuesRef  = useRef<HTMLDivElement>(null);
+  const founderRef = useRef<HTMLDivElement>(null);
 
-  useScrollAnimation(storyRef, "fadeInUp");
-  useScrollAnimation(valuesRef, "staggerReveal");
-  useScrollAnimation(teamRef, "fadeInUp");
-
-  /* 5-member team — extend / replace with siteConfig.team if it has 5 entries */
-  const teamMembers =
-    siteConfig.team.length >= 5
-      ? siteConfig.team.slice(0, 5)
-      : [
-          ...siteConfig.team,
-          ...Array.from({ length: 5 - siteConfig.team.length }, (_, i) => ({
-            id: `placeholder-${i}`,
-            name: ["Aryan Verma", "Sneha Joshi", "Rahul Dubey", "Priya Sen"][i % 4],
-            role: ["Director of Photography", "Post-Production Lead", "Sound Designer", "Brand Strategist"][i % 4],
-            image: siteConfig.team[0]?.image ?? "/team-placeholder.jpg",
-          })),
-        ];
+  useScrollAnimation(storyRef,   "fadeInUp");
+  useScrollAnimation(valuesRef,  "staggerReveal");
+  useScrollAnimation(founderRef, "fadeInUp");
 
   return (
     <>
-      {/* Responsive helpers */}
       <style>{`
+
+        /* ── Story grid ──────────────────────────────────────────── */
+        .story-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+          align-items: start;
+        }
         @media (max-width: 768px) {
-          .${storyGridResponsiveClass} {
-            grid-template-columns: 1fr !important;
-            gap: 2rem !important;
+          .story-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
+        }
+
+        /* ── Founder row ─────────────────────────────────────────── */
+        /*
+          flex + align-items:stretch → both cols always equal height.
+          Image col has no fixed height, stretches to match content col.
+        */
+        .founder-row {
+          display: flex;
+          flex-direction: row;
+          align-items: stretch;
+          border-radius: 1.25rem;
+          overflow: hidden;
+          border: 1px solid rgba(26,16,8,0.08);
+          box-shadow: 0 20px 60px rgba(26,16,8,0.09);
+        }
+        .founder-image-col {
+          position: relative;
+          flex: 0 0 42%;
+          /* No height/aspect-ratio — stretches with content */
+        }
+        .founder-content-col {
+          flex: 1 1 0;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 1.25rem;
+          padding: 3rem 3.25rem;
+          background: rgba(243, 238, 231, 0.45);
+        }
+
+        /* ── Desktop image: shown on ≥641px ─────────────────────── */
+        .founder-img-desktop { display: block; }
+        .founder-img-mobile  { display: none;  }
+
+        /* ── Mobile: stack + swap image ─────────────────────────── */
+        @media (max-width: 640px) {
+          .founder-row          { flex-direction: column; }
+          .founder-image-col    {
+            flex: none;
+            width: 100%;
+            /* 2:3 portrait aspect on mobile */
+            aspect-ratio: 2 / 3;
+            max-height: 480px;
           }
-          .timeline-item-grid {
-            grid-template-columns: 1fr !important;
-          }
+          .founder-content-col  { padding: 2rem 1.5rem; gap: 1rem; }
+
+          /* Swap images */
+          .founder-img-desktop  { display: none;  }
+          .founder-img-mobile   { display: block; }
+        }
+
+        /* ── Tablet tweaks ───────────────────────────────────────── */
+        @media (max-width: 900px) and (min-width: 641px) {
+          .founder-content-col { padding: 2.25rem 2rem; gap: 1rem; }
+          .founder-image-col   { flex: 0 0 44%; }
+        }
+
+        /* ── Accent line ─────────────────────────────────────────── */
+        @keyframes lineIn {
+          from { transform: scaleX(0); opacity: 0; }
+          to   { transform: scaleX(1); opacity: 1; }
+        }
+        .founder-accent {
+          display: block;
+          height: 2px;
+          width: 3rem;
+          border-radius: 999px;
+          background: linear-gradient(90deg, #c0392b 0%, rgba(192,57,43,0.15) 100%);
+          transform-origin: left;
+          animation: lineIn 0.6s ease forwards;
+          margin: 0.6rem 0 0.85rem 0;
+        }
+
+        /* ── Meta pills ──────────────────────────────────────────── */
+        .founder-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        .founder-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.32rem;
+          font-family: var(--font-primary);
+          font-size: 0.72rem;
+          color: rgba(26,16,8,0.52);
+          padding: 0.28rem 0.7rem;
+          background: rgba(26,16,8,0.04);
+          border: 1px solid rgba(26,16,8,0.08);
+          border-radius: 999px;
+        }
+
+        /* ── Stats strip ─────────────────────────────────────────── */
+        .stat-strip {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          border-radius: 1rem;
+          overflow: hidden;
+          border: 1px solid rgba(26,16,8,0.08);
+        }
+        .stat-cell {
+          padding: 1.1rem 0.5rem;
+          text-align: center;
+          background: rgba(26,16,8,0.03);
+        }
+        .stat-cell + .stat-cell { border-left: 1px solid rgba(26,16,8,0.08); }
+        @media (max-width: 380px) {
+          .stat-strip { grid-template-columns: 1fr; }
+          .stat-cell + .stat-cell { border-left: none; border-top: 1px solid rgba(26,16,8,0.08); }
         }
       `}</style>
 
@@ -142,7 +200,7 @@ export default function AboutPageView() {
             <em style={{ color: "#c0392b", fontStyle: "italic" }}>the why</em>
           </>
         }
-        subtitle="Founded in Jabalpur, Pitara Filmz crafts cinematic stories for brands, artists, and audiences who expect more than noise."
+        subtitle="Founded in Jabalpur, M.P, Pitara Filmz crafts cinematic stories for brands, artists, and audiences who expect more than noise."
         backgroundVideo="https://res.cloudinary.com/dyslyp0if/video/upload/v1776331897/Showreel-c_xgzml4.mp4"
       />
 
@@ -156,40 +214,28 @@ export default function AboutPageView() {
             align="left"
           />
 
-          <div
-            ref={storyRef}
-            className={storyGridResponsiveClass}
-            style={storyGrid}
-          >
-            {/* LEFT — image */}
-            <div
-              style={{
-                position: "relative",
-                borderRadius: "1.25rem",
-                overflow: "hidden",
-                aspectRatio: "4 / 5",
-                boxShadow: "0 30px 80px rgba(26, 16, 8, 0.15)",
-                flexShrink: 0,
-              }}
-            >
+          <div ref={storyRef} className="story-grid" style={{ marginTop: "2.5rem" }}>
+
+            {/* Image */}
+            <div style={{
+              position: "relative",
+              borderRadius: "1.25rem",
+              overflow: "hidden",
+              aspectRatio: "4 / 5",
+              boxShadow: "0 30px 80px rgba(26,16,8,0.15)",
+            }}>
               <Image
-                src="/about.jpg"
+                src="https://res.cloudinary.com/dyslyp0if/image/upload/v1776537640/14_ytftin.jpg"
                 alt="Pitara Filmz studio"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 style={{ objectFit: "cover" }}
+                priority
               />
             </div>
 
-            {/* RIGHT — rich content */}
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                gap: "1.25rem",
-              }}
-            >
+            {/* Content */}
+            <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: "1.25rem" }}>
               <p style={{ ...body, marginTop: 0 }}>
                 Pitara Filmz was born in Jabalpur out of a simple conviction —
                 that every brand, no matter how local or how large, deserves a
@@ -198,7 +244,6 @@ export default function AboutPageView() {
                 nothing but passion, a camera, and an unshakeable belief in the
                 power of visual storytelling.
               </p>
-
               <p style={body}>
                 Over the years, that seed grew. We built a full in-house
                 production pipeline: pre-production strategy, location scouting,
@@ -207,16 +252,12 @@ export default function AboutPageView() {
                 colour-grading to motion graphics. Today, Pitara Filmz operates
                 as a complete creative studio — from concept to final delivery.
               </p>
-
               <p style={body}>
                 We believe intrusive ads are over. Audiences respond to
                 right-sized, meaningful stories. Our process pairs strategic
                 thinking with cinematic execution so every frame earns its
-                place — no filler, no fluff, only intention. From treatments to
-                delivery, we stay close to your vision while pushing craft
-                forward: the sweet spot between creativity and effectiveness.
+                place — no filler, no fluff, only intention.
               </p>
-
               <p style={body}>
                 Our clients range from emerging D2C brands and local businesses
                 to regional musicians and national-level campaigns. What unites
@@ -226,64 +267,26 @@ export default function AboutPageView() {
                 </em>
               </p>
 
-              {/* Tags row */}
-              <div
-                style={{
-                  display: "flex",
-                  gap: "0.75rem",
-                  flexWrap: "wrap",
-                  marginTop: "0.5rem",
-                }}
-              >
-                <Tag
-                  label={`Est. ${siteConfig.studio.foundedYear}`}
-                  color="muted"
-                />
-                <Tag label={siteConfig.studio.tagline} color="muted" />
-                <Tag label="Jabalpur, MP" color="muted" />
-                <Tag label="Full-Service Studio" color="muted" />
+              {/* Tags */}
+              <div style={{ display: "flex", gap: "0.65rem", flexWrap: "wrap" }}>
+                <Tag label={`Est. ${siteConfig.studio.foundedYear}`} color="muted" />
+                <Tag label={siteConfig.studio.tagline}              color="muted" />
+                <Tag label="Jabalpur, MP"                           color="muted" />
+                <Tag label="Full-Service Studio"                    color="muted" />
               </div>
 
-              {/* Stat strip */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(3, 1fr)",
-                  gap: "1rem",
-                  marginTop: "0.75rem",
-                  padding: "1.25rem",
-                  borderRadius: "1rem",
-                  background: "rgba(26, 16, 8, 0.04)",
-                  border: "1px solid rgba(26, 16, 8, 0.07)",
-                }}
-              >
+              {/* Stats */}
+              <div className="stat-strip">
                 {[
                   { value: "100+", label: "Projects" },
-                  { value: "50+", label: "Brands" },
-                  { value: "5+", label: "Years" },
+                  { value: "50+",  label: "Brands"   },
+                  { value: "5+",   label: "Years"    },
                 ].map((s) => (
-                  <div key={s.label} style={{ textAlign: "center" }}>
-                    <p
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1.75rem",
-                        color: "#c0392b",
-                        margin: 0,
-                        lineHeight: 1,
-                      }}
-                    >
+                  <div key={s.label} className="stat-cell">
+                    <p style={{ fontFamily: "var(--font-display)", fontSize: "1.7rem", color: "#c0392b", margin: 0, lineHeight: 1 }}>
                       {s.value}
                     </p>
-                    <p
-                      style={{
-                        fontFamily: "var(--font-primary)",
-                        fontSize: "0.75rem",
-                        color: "rgba(26,16,8,0.5)",
-                        margin: "0.3rem 0 0 0",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.1em",
-                      }}
-                    >
+                    <p style={{ fontFamily: "var(--font-primary)", fontSize: "0.68rem", color: "rgba(26,16,8,0.45)", margin: "0.3rem 0 0", textTransform: "uppercase", letterSpacing: "0.12em" }}>
                       {s.label}
                     </p>
                   </div>
@@ -303,9 +306,7 @@ export default function AboutPageView() {
               title={
                 <>
                   Principles we{" "}
-                  <em style={{ color: "#c0392b", fontStyle: "italic" }}>
-                    shoot by
-                  </em>
+                  <em style={{ color: "#c0392b", fontStyle: "italic" }}>shoot by</em>
                 </>
               }
               align="center"
@@ -313,26 +314,10 @@ export default function AboutPageView() {
             <div style={valueGrid}>
               {siteConfig.coreValues.map((v) => (
                 <div key={v.id} data-stagger style={valueCard}>
-                  <p
-                    style={{
-                      fontFamily: "var(--font-primary)",
-                      fontSize: "0.7rem",
-                      letterSpacing: "0.14em",
-                      textTransform: "uppercase",
-                      color: "#c0392b",
-                      marginTop: 0,
-                    }}
-                  >
+                  <p style={{ fontFamily: "var(--font-primary)", fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#c0392b", marginTop: 0 }}>
                     {v.icon}
                   </p>
-                  <h3
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: "1.35rem",
-                      margin: "0.5rem 0",
-                      color: "var(--dark)",
-                    }}
-                  >
+                  <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.35rem", margin: "0.5rem 0", color: "var(--dark)" }}>
                     {v.title}
                   </h3>
                   <p style={{ ...body, margin: 0 }}>{v.description}</p>
@@ -343,201 +328,159 @@ export default function AboutPageView() {
         </div>
       </section>
 
-      {/* ── TEAM (5 members) ─────────────────────────────────────────── */}
-      <section style={darkSection}>
-        <div style={container}>
-          <div ref={teamRef}>
-            <SectionHeading
-              eyebrow="People"
-              title={
-                <>
-                  The{" "}
-                  <em
-                    style={{
-                      color: "rgba(243,238,231,0.55)",
-                      fontStyle: "italic",
-                    }}
-                  >
-                    team
-                  </em>
-                </>
-              }
-              subtext="A tight-knit crew of directors, cinematographers, editors, and producers — aligned on one thing: stories that land."
-              align="center"
-              tone="dark"
-            />
-            <div style={teamGrid}>
-              {teamMembers.map((m) => (
-                <div key={m.id} style={card}>
-                  <div style={{ position: "relative", aspectRatio: "4 / 5" }}>
-                    <Image
-                      src={m.image}
-                      alt={m.name}
-                      fill
-                      sizes="(max-width: 900px) 100vw, 20vw"
-                      style={{ objectFit: "cover" }}
-                    />
-                  </div>
-                  <div style={{ padding: "1.25rem" }}>
-                    <p
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1.15rem",
-                        margin: 0,
-                        color: "var(--dark)",
-                      }}
-                    >
-                      {m.name}
-                    </p>
-                    <p
-                      style={{
-                        fontFamily: "var(--font-primary)",
-                        fontSize: "0.82rem",
-                        color: "rgba(26, 16, 8, 0.55)",
-                        margin: "0.35rem 0 0 0",
-                      }}
-                    >
-                      {m.role}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── PARTNERS ─────────────────────────────────────────────────── */}
+      {/* ── FOUNDER — light cream theme ──────────────────────────────── */}
       <section style={section}>
         <div style={container}>
-          <SectionHeading
-            eyebrow="Partners"
-            title="Brands & collaborators"
-            subtext="A snapshot of the teams who trust us with their story."
-            align="center"
-          />
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "0.75rem",
-              justifyContent: "center",
-            }}
-          >
-            {siteConfig.brandLogos.map((b) => (
-              <span
-                key={b.id}
-                style={{
-                  padding: "0.65rem 1.1rem",
-                  borderRadius: "9999px",
-                  border: "1px solid rgba(26, 16, 8, 0.1)",
+
+          {/* Eyebrow */}
+          <div style={{ marginBottom: "2.25rem" }}>
+            <span style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.6rem",
+              fontFamily: "var(--font-primary)",
+              fontSize: "0.65rem",
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: "rgba(26,16,8,0.45)",
+            }}>
+              <span style={{ display: "block", width: "2rem", height: "1px", background: "rgba(26,16,8,0.2)" }} />
+              Founder
+              <span style={{ display: "block", width: "2rem", height: "1px", background: "rgba(26,16,8,0.2)" }} />
+            </span>
+          </div>
+
+          {/* Founder card */}
+          <div ref={founderRef} className="founder-row">
+
+            {/* ── Image column ──
+                Two separate <Image> components:
+                  • .founder-img-desktop — shown ≥641px (3:4 portrait, face-crop)
+                  • .founder-img-mobile  — shown ≤640px  (2:3 taller portrait, tighter crop)
+                CSS toggles display:block/none via media query.
+                Both use Next/Image fill inside the same positioned container.
+            */}
+            <div className="founder-image-col">
+
+              {/* Desktop image (3:4) */}
+              <div className="founder-img-desktop" style={{ position: "absolute", inset: 0 }}>
+                <Image
+                  src={FOUNDER_IMG_DESKTOP}
+                  alt="Ashish Shrivastava — Founder, Pitara Filmz"
+                  fill
+                  sizes="42vw"
+                  style={{ objectFit: "cover", objectPosition: "center top" }}
+                />
+              </div>
+
+              {/* Mobile image (2:3 — tighter, taller portrait) */}
+              <div className="founder-img-mobile" style={{ position: "absolute", inset: 0 }}>
+                <Image
+                  src={FOUNDER_IMG_MOBILE}
+                  alt="Ashish Shrivastava — Founder, Pitara Filmz"
+                  fill
+                  sizes="100vw"
+                  style={{ objectFit: "cover", objectPosition: "center top" }}
+                />
+              </div>
+
+              {/* Subtle bottom vignette */}
+              <div aria-hidden style={{
+                position: "absolute",
+                inset: 0,
+                background: "linear-gradient(to top, rgba(26,16,8,0.15) 0%, transparent 45%)",
+                pointerEvents: "none",
+                zIndex: 1,
+              }} />
+            </div>
+
+            {/* ── Content column ── */}
+            <div className="founder-content-col">
+
+              {/* Designation + name */}
+              <div>
+                <p style={{
+                  fontFamily: "var(--font-primary)",
+                  fontSize: "0.65rem",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "#c0392b",
+                  margin: 0,
+                }}>
+                  Founder &amp; Creative Director
+                </p>
+                <h2 style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: "clamp(1.65rem, 3vw, 2.4rem)",
+                  color: "var(--dark)",
+                  margin: "0.45rem 0 0",
+                  lineHeight: 1.1,
+                  letterSpacing: "-0.02em",
+                }}>
+                  Ashish Shrivastava
+                </h2>
+                <span className="founder-accent" />
+                <p style={{
                   fontFamily: "var(--font-primary)",
                   fontSize: "0.8rem",
-                  color: "rgba(26, 16, 8, 0.55)",
-                }}
-              >
-                {b.name}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+                  color: "rgba(26,16,8,0.42)",
+                  margin: 0,
+                }}>
+                  Pitara Filmz — Jabalpur, Madhya Pradesh
+                </p>
+              </div>
 
-      {/* ── MILESTONES / TIMELINE ─────────────────────────────────────── */}
-      <section style={{ ...section, paddingBottom: "6rem" }}>
-        <div style={container}>
-          <SectionHeading
-            eyebrow="Milestones"
-            title="Timeline"
-            align="left"
-          />
+              {/* Pull quote */}
+              <blockquote style={{
+                margin: 0,
+                padding: "1rem 1.2rem",
+                borderLeft: "2px solid rgba(192,57,43,0.45)",
+                background: "rgba(26,16,8,0.03)",
+                borderRadius: "0 0.65rem 0.65rem 0",
+              }}>
+                <p style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: "clamp(0.88rem, 1.4vw, 1.02rem)",
+                  color: "rgba(26,16,8,0.7)",
+                  lineHeight: 1.72,
+                  margin: 0,
+                  fontStyle: "italic",
+                }}>
+                  "I started Pitara Filmz because I believed Jabalpur, M.P deserved
+                  a studio that didn't settle — one that brought the same rigour
+                  to a local brand film as to a national campaign."
+                </p>
+              </blockquote>
 
-          <div style={timelineWrap}>
-            {/* Dashed vertical spine */}
-            <div style={timelineLine} aria-hidden="true" />
+              {/* Bio */}
+              <p style={{ ...body, fontSize: "0.93rem", margin: 0 }}>
+                Ashish leads every creative decision at Pitara Filmz — from the
+                initial treatment to final colour grade. With a background in
+                direction and cinematography, he has spent over five years
+                building a studio known for cinematic precision and strategic
+                storytelling across Central India.
+              </p>
 
-            <div style={{ display: "grid", gap: 0 }}>
-              {siteConfig.milestones.map((m, idx) => {
-                const isLast = idx === siteConfig.milestones.length - 1;
-                return (
-                  <div
-                    key={m.year}
-                    style={{
-                      position: "relative",
-                      display: "grid",
-                      gridTemplateColumns: "7rem 1fr",
-                      gap: "1.25rem",
-                      alignItems: "flex-start",
-                      paddingBottom: isLast ? 0 : "2.25rem",
-                    }}
-                  >
-                    {/* Dot on the spine */}
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        position: "absolute",
-                        left: "-2.5rem",
-                        top: "0.35rem",
-                        width: "1.1rem",
-                        height: "1.1rem",
-                        borderRadius: "50%",
-                        background: "#c0392b",
-                        border: "3px solid var(--cream)",
-                        boxShadow: "0 0 0 2px rgba(192,57,43,0.3)",
-                        zIndex: 1,
-                        flexShrink: 0,
-                      }}
-                    />
+              {/* Meta pills */}
+              <div className="founder-pills">
+                {[
+                  { icon: "📍", text: "Jabalpur, MP" },
+                  { icon: "🎬", text: "Direction & Cinematography" },
+                  { icon: "📅", text: `Est. ${siteConfig.studio.foundedYear}` },
+                  { icon: "🎯", text: "100+ Projects" },
+                ].map((m) => (
+                  <span key={m.text} className="founder-pill">
+                    <span aria-hidden>{m.icon}</span>
+                    {m.text}
+                  </span>
+                ))}
+              </div>
 
-                    {/* Year badge */}
-                    <div style={{ paddingTop: "0.1rem" }}>
-                      <span
-                        style={{
-                          display: "inline-block",
-                          padding: "0.25rem 0.7rem",
-                          borderRadius: "9999px",
-                          background: "rgba(192,57,43,0.08)",
-                          border: "1px solid rgba(192,57,43,0.2)",
-                          fontFamily: "var(--font-primary)",
-                          fontSize: "0.72rem",
-                          letterSpacing: "0.14em",
-                          textTransform: "uppercase",
-                          color: "#c0392b",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        {m.year}
-                      </span>
-                    </div>
-
-                    {/* Milestone label */}
-                    <div
-                      style={{
-                        background: "rgba(26, 16, 8, 0.03)",
-                        border: "1px solid rgba(26, 16, 8, 0.07)",
-                        borderRadius: "0.75rem",
-                        padding: "0.9rem 1.1rem",
-                      }}
-                    >
-                      <p
-                        style={{
-                          ...body,
-                          margin: 0,
-                          color: "var(--dark)",
-                          fontSize: "0.95rem",
-                        }}
-                      >
-                        {m.label}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+              {/* CTA */}
+              <div style={{ marginTop: "0.25rem" }}>
+                <Button href="/contact" label="Start a project" variant="primary" />
+              </div>
             </div>
-          </div>
-
-          <div style={{ marginTop: "3rem" }}>
-            <Button href="/contact" label="Start a project" variant="primary" />
           </div>
         </div>
       </section>
